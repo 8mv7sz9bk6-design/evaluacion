@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Trivia de Diseño Gráfico</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0c1d36, #203d8d, #2834a0);
+    margin: 0;
+    padding: 25px;
+}
+
+header {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #122150;
+}
+
+header p {
+    color: #000000;
+}
+
+.contenedor {
+    max-width: 950px;
+    margin: auto;
+}
+
+.datos {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    color: #1a1e3f;
+    font-weight: bold;
+}
+
+.pregunta {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.pregunta h3 {
+    color: #181c41;
+    margin-top: 0;
+    line-height: 1.5;
+}
+
+.opcion {
+    display: block;
+    background: #f5effb;
+    padding: 13px;
+    margin: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.opcion:hover {
+    background: #6886e7;
+}
+
+.opcion input {
+    margin-right: 10px;
+    accent-color: #273679;
+}
+
+.botones {
+    text-align: center;
+    margin: 30px 0;
+}
+
+button {
+    padding: 16px 35px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #1a3274, #27377e);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.04);
+}
+
+#resultado {
+    display: none;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#resultado h2 {
+    color: #233069;
+    font-size: 30px;
+}
+
+#resultado p {
+    font-size: 19px;
+    color: #555;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 12px;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    .pregunta {
+        padding: 16px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<header>
+
+<h1>🎨  Diseño Gráfico</h1>
+
+<p>
+Demuestra tus conocimientos sobre  diseño gráfico.
+</p>
+
+</header>
+
+<div class="datos">
+
+Participante: <span id="participante"></span>
+
+<br><br>
+
+Total de preguntas: 50
+
+</div>
+
+<form id="formulario">
+
+<div id="preguntas"></div>
+
+<div class="botones">
+
+<button type="button" onclick="calificar()">
+Finalizar encuesta
+</button>
+
+</div>
+
+</form>
+
+<div id="resultado">
+
+<h2>🏆 Resultado de la encuesta</h2>
+
+<h3 id="nombreResultado"></h3>
+
+<p id="calificacion"></p>
+
+<p id="porcentaje"></p>
+
+<p id="mensaje"></p>
+
+<button onclick="location.reload()">
+Volver a intentar
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let nombre = localStorage.getItem("nombreUsuario") || "Participante";
+
+document.getElementById("participante").textContent = nombre;
+
+document.getElementById("nombreResultado").textContent = nombre;
+
+
+// PREGUNTAS DE LA ENCUESTA
+
+const preguntas = [
+
+{
+p:"¿Qué es una Retícula (Grid) en diseño gráfico?",
+o:[
+"Un sistema de líneas y módulos que organiza el espacio y aporta coherencia",
+"Un tipo de papel con purpurina",
+"Una herramienta para recortar fotos",
+"Un formato de archivo editable"
+],
+r:0
+},
+
+{
+p:"¿Cuál es la extensión nativa de Adobe Photoshop?",
+o:[".psd",".ai",".indd",".mp3"],
+r:0
+},
+
+{
+p:"¿Qué herramienta se utiliza para cortar clips en Premiere Pro?",
+o:["Herramienta Cuchilla","Herramienta Pluma","Herramienta Mano","Herramienta Zoom"],
+r:0
+},
+
+{
+p:"¿Qué son las Páginas maestras en InDesign?",
+o:[
+"Páginas que se imprimen en papel metálico",
+"Plantillas que repiten elementos en varias páginas",
+"Páginas ocultas",
+"Capas de ajuste de color"
+],
+r:1
+},
+
+{
+p:"¿Qué atajo convierte un texto en contornos vectoriales en Illustrator?",
+o:["Ctrl + Shift + O","Ctrl + G","Ctrl + Alt + 2","Ctrl + Shift + G"],
+r:0
+},
+
+{
+p:"¿Qué es la Jerarquía visual?",
+o:[
+"El orden de importancia con el que el ojo percibe los elementos",
+"El número de fuentes utilizadas",
+"El tamaño del archivo",
+"Una lista de precios"
+],
+r:0
+},
+
+{
+p:"¿Cuál es la extensión de un proyecto de Premiere Pro?",
+o:[".prproj",".psd",".ai",".indd"],
+r:0
+},
+
+{
+p:"¿Qué ventaja tiene una Máscara de capa en Photoshop?",
+o:[
+"Oculta o revela áreas de forma no destructiva",
+"Reduce el archivo a cero",
+"Convierte capas en texto",
+"Elimina la necesidad de guardar"
+],
+r:0
+},
+
+{
+p:"¿Qué es el Sangrado (Bleed) en diseño editorial?",
+o:[
+"Un error de tinta",
+"Margen adicional fuera del borde de corte",
+"Espacio entre columnas",
+"Sangría de un párrafo"
+],
+r:1
+},
+
+{
+p:"¿Qué panel permite combinar o restar formas en Illustrator?",
+o:["Capas","Buscatrazos","Párrafo","Muestras"],
+r:1
+},
+
+{
+p:"¿Cuál es la diferencia entre Serif y Sans-serif?",
+o:[
+"Serif tiene remates y Sans-serif carece de ellos",
+"Sans-serif solo se usa en mayúsculas",
+"Serif no tiene números",
+"No existe diferencia"
+],
+r:0
+},
+
+{
+p:"¿Qué significa FPS en video?",
+o:[
+"Formato de píxel estándar",
+"Fotogramas por segundo",
+"Frecuencia de sonido",
+"Filtros de proyección"
+],
+r:1
+},
+
+{
+p:"¿Cuál es la resolución recomendada para impresión de alta calidad?",
+o:["72 ppi","300 ppi","24 ppi","10 ppi"],
+r:1
+},
+
+{
+p:"¿Qué indica un signo + rojo en un marco de texto en InDesign?",
+o:[
+"Texto en negrita",
+"Texto desbordado",
+"Fuente no instalada",
+"Marco bloqueado"
+],
+r:1
+},
+
+{
+p:"¿Qué tipo de gráficos crea Adobe Illustrator?",
+o:[
+"Mapas de bits",
+"Gráficos vectoriales",
+"Modelos 3D",
+"Secuencias de video"
+],
+r:1
+},
+
+{
+p:"¿Para qué sirve el espacio en blanco en diseño?",
+o:[
+"Desperdiciar espacio",
+"Mejorar la legibilidad y organizar la composición",
+"Rellenar de negro",
+"Ocultar errores"
+],
+r:1
+},
+
+{
+p:"¿Qué panel permite ajustar brillo y color en Premiere Pro?",
+o:["Color Lumetri","Historial","Párrafo","Muestras"],
+r:0
+},
+
+{
+p:"En una máscara de capa de Photoshop, ¿qué representa pintar de negro?",
+o:[
+"Revelar la capa",
+"Ocultar el contenido de esa zona",
+"Aplicar desenfoque",
+"Duplicar la capa"
+],
+r:1
+},
+
+{
+p:"¿Para qué sirven los estilos de párrafo y carácter en InDesign?",
+o:[
+"Mantener coherencia tipográfica",
+"Aplicar desenfoques",
+"Exportar videos",
+"Dibujar libremente"
+],
+r:0
+},
+
+{
+p:"¿Qué herramienta permite crear trazados precisos en Illustrator?",
+o:["Pincel","Pluma","Borrador","Cuentagotas"],
+r:1
+},
+
+{
+p:"¿Cuál es la diferencia entre logotipo, isotipo e imagotipo?",
+o:[
+"Logotipo es texto, isotipo es símbolo e imagotipo combina ambos",
+"Son exactamente iguales",
+"Logotipo es una fotografía",
+"Isotipo es una letra cursiva"
+],
+r:0
+},
+
+{
+p:"¿Qué es un Fotograma clave (Keyframe)?",
+o:[
+"Un marcador para animar parámetros a lo largo del tiempo",
+"Un archivo de audio",
+"Una transición",
+"El título del proyecto"
+],
+r:0
+},
+
+{
+p:"¿Qué es un Objeto inteligente en Photoshop?",
+o:[
+"Una capa que no puede moverse",
+"Un contenedor que conserva la calidad original y permite editar",
+"Un filtro automático",
+"Una herramienta de selección"
+],
+r:1
+},
+
+{
+p:"¿Qué panel muestra las imágenes vinculadas en InDesign?",
+o:["Vínculos","Capas","Trazos","Alineación"],
+r:0
+},
+
+{
+p:"¿Cuál es la extensión nativa de Adobe Illustrator?",
+o:[".psd",".indd",".ai",".prproj"],
+r:2
+},
+
+{
+p:"¿Qué son los colores complementarios?",
+o:[
+"Colores opuestos en el círculo cromático",
+"Colores idénticos",
+"Blanco y negro únicamente",
+"Colores que no se imprimen"
+],
+r:0
+},
+
+{
+p:"¿Qué significa Renderizar en Premiere Pro?",
+o:[
+"Procesar y generar vistas previas o el archivo final",
+"Borrar clips",
+"Cambiar el nombre",
+"Bloquear audio"
+],
+r:0
+},
+
+{
+p:"¿Qué herramienta elimina imperfecciones en Photoshop?",
+o:[
+"Pincel corrector puntual",
+"Bote de pintura",
+"Pluma de texto",
+"Zoom"
+],
+r:0
+},
+
+{
+p:"¿Qué es el Medianil (Gutter) en InDesign?",
+o:[
+"El espacio entre columnas",
+"El borde exterior",
+"El tamaño del título",
+"El color de fondo"
+],
+r:0
+},
+
+{
+p:"¿Cuál es la diferencia entre Selección y Selección directa en Illustrator?",
+o:[
+"Una selecciona el objeto completo y otra los puntos de ancla",
+"Una es para texto y otra para formas",
+"Una borra y otra duplica",
+"No existe diferencia"
+],
+r:0
+},
+
+{
+p:"¿Qué es el Contraste en diseño gráfico?",
+o:[
+"La diferencia entre elementos para destacar información",
+"La copia de un elemento",
+"La alineación centrada",
+"La eliminación de márgenes"
+],
+r:0
+},
+
+{
+p:"¿Qué representa una resolución de video de 1920x1080?",
+o:[
+"Las dimensiones en píxeles del video",
+"La duración",
+"El volumen",
+"Las pistas de audio"
+],
+r:0
+},
+
+{
+p:"¿Qué atajo crea una nueva capa en Photoshop?",
+o:["Ctrl + Shift + N","Ctrl + T","Ctrl + M","Ctrl + I"],
+r:0
+},
+
+{
+p:"¿Qué formato se utiliza para enviar un documento de InDesign listo para imprenta?",
+o:[
+"PDF para impresión",
+".mp3",
+".gif",
+".html"
+],
+r:0
+},
+
+{
+p:"¿Para qué sirve el panel Apariencia en Illustrator?",
+o:[
+"Cambiar el idioma",
+"Aplicar varios rellenos, trazos y efectos a un objeto",
+"Exportar MP4",
+"Corregir ortografía"
+],
+r:1
+},
+
+{
+p:"¿Qué es la Proximidad como principio de diseño?",
+o:[
+"Agrupar elementos relacionados y separar los que no lo están",
+"Acercar la cámara",
+"Aumentar el texto",
+"Usar siempre el mismo color"
+],
+r:0
+},
+
+{
+p:"¿Qué es la Relación de aspecto en video?",
+o:[
+"La proporción entre el ancho y el alto",
+"El nivel de audio",
+"La velocidad",
+"El color"
+],
+r:0
+},
+
+{
+p:"¿Para qué sirve la transformación libre en Photoshop?",
+o:[
+"Cambiar el espacio de color",
+"Escalar, rotar o distorsionar una capa",
+"Exportar archivos",
+"Abrir el historial"
+],
+r:1
+},
+
+{
+p:"¿Para qué sirve Empacar (Package) en InDesign?",
+o:[
+"Reunir documento, fuentes y archivos vinculados",
+"Comprimir tipografías",
+"Borrar páginas maestras",
+"Convertir texto en curvas"
+],
+r:0
+},
+
+{
+p:"¿Qué herramienta crea transiciones graduales entre objetos en Illustrator?",
+o:["Herramienta Fusión","Herramienta Malla","Línea","Tijeras"],
+r:0
+},
+
+{
+p:"¿Qué es un Manual de identidad corporativa?",
+o:[
+"Una guía de uso del logotipo, colores y tipografías",
+"Un catálogo de precios",
+"Un contrato",
+"Un archivo de audio"
+],
+r:0
+},
+
+{
+p:"¿Qué función tiene bloquear una pista en Premiere Pro?",
+o:[
+"Evitar modificaciones accidentales",
+"Silenciar permanentemente",
+"Convertir video en imagen",
+"Exportar una pista"
+],
+r:0
+},
+
+{
+p:"¿Qué hacen las capas de ajuste en Photoshop?",
+o:[
+"Modifican color y luz sin alterar los píxeles originales",
+"Borran bordes",
+"Crean videos",
+"Comprimen documentos"
+],
+r:0
+},
+
+{
+p:"¿Cuál es la diferencia entre Kerning y Tracking?",
+o:[
+"Kerning ajusta el espacio entre dos letras y Tracking el de un rango de texto",
+"Kerning es interlineado",
+"No hay diferencia",
+"Tracking solo funciona en mayúsculas"
+],
+r:0
+},
+
+{
+p:"¿Qué es un Boceto o Sketch?",
+o:[
+"Un dibujo preliminar para explorar ideas",
+"La versión final",
+"Una factura",
+"Un formato de video"
+],
+r:0
+},
+
+{
+p:"¿Qué modo de fusión se utiliza para oscurecer en Photoshop?",
+o:["Multiplicar","Trama","Sobreexposición lineal","Diferencia"],
+r:0
+},
+
+{
+p:"¿Qué es el Interlineado (Leading)?",
+o:[
+"La distancia vertical entre líneas de texto",
+"El ancho de una columna",
+"La opacidad",
+"El número de páginas"
+],
+r:0
+},
+
+{
+p:"¿Qué es un Wireframe en diseño web?",
+o:[
+"Una estructura esquemática de la distribución de una página",
+"Un filtro vintage",
+"Una fuente",
+"Un escáner"
+],
+r:0
+},
+
+{
+p:"¿Qué formato de imagen soporta transparencia para web?",
+o:[".png",".jpg",".bmp",".raw"],
+r:0
+},
+
+{
+p:"¿Qué es un Mockup?",
+o:[
+"Una presentación realista de un diseño aplicado a un objeto",
+"Un error de impresión",
+"Una tipografía",
+"Un archivo de audio"
+],
+r:0
+},
+
+
+];
+
+
+// MOSTRAR PREGUNTAS
+
+const contenedor = document.getElementById("preguntas");
+
+preguntas.forEach((pregunta, i) => {
+
+    let html = `
+    <div class="pregunta">
+
+    <h3>${i+1}. ${pregunta.p}</h3>
+    `;
+
+    pregunta.o.forEach((opcion, j) => {
+
+        html += `
+        <label class="opcion">
+
+        <input
+        type="radio"
+        name="pregunta${i}"
+        value="${j}"
+        >
+
+        ${String.fromCharCode(65+j)}) ${opcion}
+
+        </label>
+        `;
+
+    });
+
+    html += `</div>`;
+
+    contenedor.innerHTML += html;
+
+});
+
+
+// CALIFICAR ENCUESTA
+
+function calificar() {
+
+    let correctas = 0;
+    let contestadas = 0;
+
+    preguntas.forEach((pregunta, i) => {
+
+        let respuesta = document.querySelector(
+            'input[name="pregunta'+i+'"]:checked'
+        );
+
+        if(respuesta) {
+
+            contestadas++;
+
+            if(Number(respuesta.value) === pregunta.r) {
+                correctas++;
+            }
+
+        }
+
+    });
+
+    if(contestadas !== preguntas.length) {
+
+        alert("Te faltan preguntas por contestar. Has respondido " +
+        contestadas + " de 50.");
+
+        return;
+
+    }
+
+    let porcentaje = (correctas / preguntas.length) * 100;
+
+    document.getElementById("calificacion").textContent =
+    "Respuestas correctas: " + correctas + " de 50";
+
+    document.getElementById("porcentaje").textContent =
+    "Calificación: " + porcentaje + "%";
+
+    let mensaje = "";
+
+    if(porcentaje >= 90) {
+        mensaje = "¡Excelente! Tienes grandes conocimientos de diseño gráfico. 🏆";
+    }
+    else if(porcentaje >= 80) {
+        mensaje = "¡Muy bien! Tienes un gran conocimiento. 🌟";
+    }
+    else if(porcentaje >= 60) {
+        mensaje = "¡Buen trabajo! Sigue aprendiendo. 🎨";
+    }
+    else {
+        mensaje = "Sigue practicando y mejorando tus conocimientos. 💜";
+    }
+
+    document.getElementById("mensaje").textContent = mensaje;
+
+    document.getElementById("resultado").style.display = "block";
+
+    document.getElementById("formulario").style.display = "none";
+
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>

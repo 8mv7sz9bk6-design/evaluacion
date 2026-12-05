@@ -1,0 +1,181 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Diseño Gráfico</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #337db9bd, #0f010100, #4072b4);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.contenedor {
+    background: rgb(136, 161, 224);
+    max-width: 950px;
+    width: 100%;
+    border-radius: 25px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+}
+
+
+
+.imagenes h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+
+
+.informacion {
+    padding: 55px 35px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #25558c;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #000000;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+input {
+    padding: 15px;
+    border: 2px solid #567be0;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+input:focus {
+    border-color: #6478ce;
+}
+
+button {
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #3553d8, #1b3668);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 5px 15px #2a4b94;
+}
+
+.pie {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #020202;
+}
+
+@media(max-width:700px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .imagenes img {
+        height: 120px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="imagenes">
+
+
+ 
+
+        <img src="compu.jpg"
+        alt="Diseño digital">
+
+       
+    </div>
+
+    <div class="informacion">
+
+        <div class="logo">🖌️</div>
+
+        <h1>Diseño Gráfico</h1>
+
+        <p>
+            ¡Bienvenidos! Pon a prueba tus conocimientos
+            sobre diseño grafico.
+        </p>
+
+        <input
+        type="text"
+        id="nombre"
+        placeholder="Ingresa tu nombre"
+        >
+
+        <button onclick="empezar()">
+            Empezar encuesta ➜
+        </button>
+
+        <div class="pie">
+            50 preguntas | Diseño Gráfico
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function empezar() {
+
+    let nombre = document.getElementById("nombre").value.trim();
+
+    if(nombre === "") {
+        alert("Por favor, ingresa tu nombre.");
+        return;
+    }
+
+    localStorage.setItem("nombreUsuario", nombre);
+
+    window.location.href = "trival.html";
+
+}
+
+</script>
+
+</body>
+</html>

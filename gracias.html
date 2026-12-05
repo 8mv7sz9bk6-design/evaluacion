@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gracias por participar</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0b1835, #1d2761, #324ca1);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.contenedor {
+    background: white;
+    max-width: 650px;
+    width: 100%;
+    padding: 40px 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.icono {
+    font-size: 70px;
+    margin-bottom: 15px;
+}
+h1 {
+    color: #28357c;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+h2 {
+    color: #304ead;
+    margin: 20px 0;
+}
+p {
+    color: #666;
+    font-size: 17px;
+    line-height: 1.6;
+}
+.resultado {
+    background: #f5effb;
+    padding: 25px;
+    border-radius: 18px;
+    margin: 25px 0;
+}
+.resultado h3 {
+    color: #0e1253;
+    margin-bottom: 15px;
+}
+.dato {
+    font-size: 20px;
+    font-weight: bold;
+    color: #193257;
+    margin: 12px;
+}
+.galeria {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+}
+.galeria img {
+    width: 33.33%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+button {
+    padding: 15px 30px;
+    background: linear-gradient(90deg, #1d367c, #2d4d7e);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+button:hover {
+    transform: scale(1.05);
+}
+.pie {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #999;
+}
+@media(max-width:500px) {
+    h1 {
+        font-size: 27px;
+    }
+    .contenedor {
+        padding: 25px 18px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="contenedor">
+<div class="icono">🎨</div>
+<h1>¡Gracias por participar!</h1>
+<p>
+    Tu participación en nuestra encuesta de
+    <strong>Diseño Gráfico</strong> es muy importante.
+</p>
+<h2 id="nombre">¡Felicidades!</h2>
+<div class="resultado">
+    <h3>🏆 Tu resultado obtenido</h3>
+    <p class="dato" id="calificacion"></p>
+    <p class="dato" id="porcentaje"></p>
+    <p id="mensaje"></p>
+</div>
+<h2>La creatividad no tiene límites </h2>
+<div class="galeria">
+    <img src="camara.webp ">
+    
+</div>
+<p>
+    Gracias por dedicar tu tiempo a responder
+    nuestras 50 preguntas.
+</p>
+<p>
+    ¡Sigue aprendiendo, creando y dejando volar tu imaginación!
+</p>
+<button onclick="location.href='index.html'">
+    Volver al inicio 🏠
+</button>
+<div class="pie">
+    Encuesta de Diseño Gráfico  2026
+</div>
+</div>
+<script>
+let nombre = localStorage.getItem("nombreUsuario") || "Participante";
+let correctas = localStorage.getItem("correctas") || 0;
+let porcentaje = localStorage.getItem("porcentaje") || 0;
+let mensaje = localStorage.getItem("mensajeResultado") || "Gracias por participar.";
+document.getElementById("nombre").textContent =
+"¡Felicidades, " + nombre + "!";
+document.getElementById("calificacion").textContent =
+"Respuestas correctas: " + correctas + " de 50";
+document.getElementById("porcentaje").textContent =
+"Calificación: " + porcentaje + "%";
+document.getElementById("mensaje").textContent = mensaje;
+</script>
+</body>
+</html>
